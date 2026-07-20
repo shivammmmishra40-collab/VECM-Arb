@@ -1,0 +1,14 @@
+# caches / build
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# cached market data (regenerated on demand)
+data/*.csv
+
+# generated outputs (kept in docs/ but ignore stray ones elsewhere)
+*.log
+.env

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecm-arb-pipeline"
+version = "0.1.0"
+description = "Distributed pub/sub data pipeline (Redis/ZeroMQ/in-memory) and non-blocking math engine"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "vecm-arb-core>=0.1.0",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=5.0"]
+zmq = ["pyzmq>=25.0"]
+binance = ["aiohttp>=3.9"]
+
+[tool.setuptools]
+packages = ["pipeline"]

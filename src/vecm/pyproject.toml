@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecm-arb-core"
+version = "0.1.0"
+description = "Econometrics core: Johansen cointegration, VECM, rolling breakdown monitor"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "statsmodels>=0.14",
+]
+
+[tool.setuptools]
+packages = ["vecm"]

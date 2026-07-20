@@ -1,0 +1,76 @@
+# =====================================================================
+# VECM-ARB configuration
+# All strategy, cost and infrastructure parameters live here.
+# =====================================================================
+
+universe:
+  # Default: US sector ETFs (equity stat-arb). Override for other baskets.
+  tickers: [XLF, XLE, XLK, XLI, XLV, XLY]
+  start: "2015-01-01"
+  end:   "2024-12-31"
+
+econometrics:
+  k_ar_diff: 1          # lagged differences in the VECM
+  det_order: 1          # 1 = linear trend inside the cointegration relation.
+                        # Justified: sector ETFs share the market factor but drift
+                        # at different slopes; det_order=0 finds NO cointegrated
+                        # subset, det_order=1 recovers XLF+XLI+XLV (see README).
+  confidence: 0.95      # Johansen rank-decision confidence
+  rank: null            # null => estimate via Johansen; else force an integer
+
+strategy:
+  entry_z: 2.0          # enter when |z| >= entry_z
+  exit_z: 0.5           # exit when |z| <= exit_z
+  stop_z: 4.0           # hard-stop when |z| >= stop_z
+  zscore_window: 60     # rolling window for spread z-score
+  train_window: 504     # in-sample window to fit the VECM (walk-forward)
+  gross_leverage: 1.0   # target gross notional = capital * gross_leverage
+  capital: 10000000     # base AUM for the primary backtest ($10M)
+  borrow: true
+
+monitor:
+  use_monitor: true
+  window: 504           # rolling window for Johansen re-validation (2y)
+  required_rank: 1      # breakdown fires if rank < this
+  recheck_every: 10     # re-run Johansen every N bars
+  persistence: 5        # consecutive failing re-tests before declaring a breakdown
+  cooldown: 20          # suppress repeat breakdowns for N bars
+
+# Average daily volume per asset (shares/day), for the impact model.
+adv:
+  XLF: 40000000
+  XLE: 18000000
+  XLK: 8000000
+  XLI: 12000000
+  XLV: 9000000
+  XLY: 5000000
+  default: 10000000
+
+costs:
+  taker: true
+  default:
+    taker_fee_bps: 1.0
+    maker_fee_bps: -0.2
+    borrow_bps_yr: 50.0
+    htb_borrow_bps_yr: 500.0
+    impact_eta: 0.5
+    trading_days: 252
+  per_asset:
+    XLE:
+      borrow_bps_yr: 75.0
+
+capacity:
+  aum_min: 1000000       # $1M
+  aum_max: 500000000     # $500M
+  n_points: 16
+
+infra:
+  broker: memory         # memory | redis | zmq
+  redis_url: "redis://localhost:6379/0"
+  zmq_xsub_port: 5557
+  zmq_xpub_port: 5558
+  tick_interval: 0.02    # math-engine compute clock (seconds)
+  feed_interval: 0.01    # per-asset feed cadence (seconds)
+
+demo:
+  crypto_symbols: [BTCUSDT, ETHUSDT, BNBUSDT, LTCUSDT]

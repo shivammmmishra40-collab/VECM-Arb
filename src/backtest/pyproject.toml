@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecm-arb-backtest"
+version = "0.1.0"
+description = "Microstructure-aware VECM spread backtester with capacity analysis and tear sheet"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "matplotlib>=3.6",
+    "vecm-arb-core>=0.1.0",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2"]
+
+[tool.setuptools]
+packages = ["backtest"]
